@@ -1,0 +1,930 @@
+* {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Cairo', sans-serif;
+        background: linear-gradient(135deg, var(--bronze-bg) 0%, #E8D5B7 100%);
+        color: var(--brown-text);
+        direction: rtl;
+        min-height: 100vh;
+    }
+
+    /* =========================================
+       شاشة تسجيل الدخول
+       ========================================= */
+    .login-screen {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .login-logo {
+        width: 100px;
+        height: 100px;
+        background: var(--gold-dark);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+        color: var(--white);
+        margin-bottom: 20px;
+        box-shadow: 0 4px 12px var(--shadow);
+        animation: fadeIn 1s ease-in;
+    }
+
+    .login-title {
+        font-size: 24px;
+        font-weight: bold;
+        color: var(--gold-dark);
+        margin-bottom: 10px;
+    }
+
+    .login-subtitle {
+        font-size: 14px;
+        color: var(--brown-light);
+        margin-bottom: 40px;
+    }
+
+    .login-form {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .input-group {
+        margin-bottom: 20px;
+    }
+
+    .input-group label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--brown-text);
+    }
+
+    .input-field {
+        width: 100%;
+        height: 48px;
+        padding: 0 15px;
+        border: 2px solid var(--gold-bright);
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: 'Cairo', sans-serif;
+        background: var(--white);
+        transition: all 0.3s ease;
+    }
+
+    .input-field:focus {
+        outline: none;
+        border-color: var(--gold-dark);
+        box-shadow: 0 0 8px var(--gold-bright);
+    }
+
+    .login-btn {
+        width: 100%;
+        height: 48px;
+        background: var(--gold-dark);
+        color: var(--white);
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    .login-btn:hover {
+        background: var(--bronze-medium);
+        transform: translateY(-2px);
+    }
+
+    .login-btn:active {
+        transform: scale(0.95);
+    }
+
+    /* =========================================
+       الصفحة الرئيسية للمنسق
+       ========================================= */
+    .dashboard-screen {
+        display: none;
+        padding: 20px;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding: 15px;
+        background: var(--white);
+        border-radius: 12px;
+        box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    .header-title {
+        font-size: 18px;
+        font-weight: bold;
+        color: var(--gold-dark);
+    }
+
+    .menu-btn {
+        background: none;
+        border: none;
+        font-size: 24px;
+        color: var(--gold-dark);
+        cursor: pointer;
+    }
+
+    .card {
+        background: var(--white);
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 12px var(--shadow);
+        transition: all 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px var(--shadow);
+    }
+
+    .card-title {
+        font-size: 16px;
+        font-weight: bold;
+        color: var(--brown-text);
+        margin-bottom: 10px;
+    }
+
+    .card-text {
+        font-size: 14px;
+        color: var(--brown-light);
+        margin-bottom: 15px;
+    }
+
+    .card-btn {
+        width: 100%;
+        height: 40px;
+        background: var(--gold-dark);
+        color: var(--white);
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .card-btn:hover {
+        background: var(--bronze-medium);
+    }
+
+    /* =========================================
+       نموذج تسجيل الحادثة
+       ========================================= */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(44, 36, 22, 0.8);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-content {
+        background: var(--white);
+        width: 90%;
+        max-width: 400px;
+        border-radius: 12px;
+        padding: 20px;
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+
+    .modal-title {
+        font-size: 18px;
+        font-weight: bold;
+        color: var(--brown-text);
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-label {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--brown-text);
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid var(--gold-bright);
+        border-radius: 8px;
+        font-family: 'Cairo', sans-serif;
+        font-size: 14px;
+    }
+
+    .form-textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .severity-buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 10px;
+    }
+
+    .severity-btn {
+        width: 60px;
+        height: 60px;
+        border: 3px solid var(--gold-bright);
+        border-radius: 50%;
+        background: var(--white);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+
+    .severity-btn:hover {
+        border-color: var(--gold-dark);
+        transform: scale(1.1);
+    }
+
+    .severity-btn.active {
+        background: var(--gold-dark);
+        color: var(--white);
+    }
+
+    .modal-buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .modal-btn {
+        flex: 1;
+        height: 40px;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .modal-btn.cancel {
+        background: #D3D3D3;
+        color: var(--brown-text);
+    }
+
+    .modal-btn.submit {
+        background: var(--gold-dark);
+        color: var(--white);
+    }
+
+    /* =========================================
+       شاشة Check-In
+       ========================================= */
+    .checkin-screen {
+        display: none;
+        padding: 20px;
+    }
+
+    .student-search {
+        margin-bottom: 20px;
+    }
+
+    .search-input {
+        width: 100%;
+        height: 48px;
+        padding: 0 15px;
+        border: 2px solid var(--gold-bright);
+        border-radius: 8px;
+        font-size: 14px;
+    }
+
+    .student-list {
+        max-height: 200px;
+        overflow-y: auto;
+        border: 1px solid var(--gold-bright);
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+
+    .student-item {
+        padding: 12px;
+        border-bottom: 1px solid #eee;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .student-item:hover {
+        background: var(--bronze-bg);
+    }
+
+    .student-item.selected {
+        background: var(--gold-dark);
+        color: var(--white);
+    }
+
+    .question-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .question-card {
+        background: var(--white);
+        border: 2px solid var(--gold-bright);
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .question-card:hover {
+        border-color: var(--gold-dark);
+        transform: translateY(-3px);
+    }
+
+    .question-card.selected {
+        background: var(--gold-dark);
+        color: var(--white);
+        border-color: var(--gold-dark);
+    }
+
+    .question-emoji {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    .question-text {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .answer-input {
+        width: 100%;
+        min-height: 80px;
+        padding: 12px;
+        border: 2px solid var(--gold-bright);
+        border-radius: 8px;
+        font-size: 14px;
+        resize: vertical;
+    }
+
+    /* =========================================
+       شاشة ولي الأمر
+       ========================================= */
+    .parent-screen {
+        display: none;
+        padding: 20px;
+    }
+
+    .report-card {
+        background: linear-gradient(135deg, var(--white) 0%, var(--bronze-bg) 100%);
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    .report-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+    }
+
+    .badges {
+        display: flex;
+        gap: 10px;
+    }
+
+    .badge {
+        width: 40px;
+        height: 40px;
+        background: var(--success);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+    }
+
+    .practice-box {
+        background: #FFF8DC;
+        border: 2px dashed var(--gold-bright);
+        border-radius: 8px;
+        padding: 15px;
+        margin: 20px 0;
+    }
+
+    .practice-title {
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .btn-success {
+        flex: 1;
+        background: var(--success);
+        color: var(--white);
+    }
+
+    .btn-secondary {
+        flex: 1;
+        background: #D3D3D3;
+        color: var(--brown-text);
+    }
+
+    /* =========================================
+       لوحة تحكم الإدارة
+       ========================================= */
+    .admin-screen {
+        display: none;
+        padding: 20px;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        background: var(--white);
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    .stat-number {
+        font-size: 28px;
+        font-weight: bold;
+        color: var(--gold-dark);
+    }
+
+    .stat-label {
+        font-size: 14px;
+        color: var(--brown-light);
+    }
+
+    .map-container {
+        background: var(--white);
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+        height: 300px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--brown-light);
+    }
+
+    .incident-list {
+        background: var(--white);
+        border-radius: 12px;
+        padding: 20px;
+    }
+
+    .incident-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .incident-status {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin-left: 10px;
+    }
+
+    .status-high { background: var(--danger); }
+    .status-medium { background: var(--warning); }
+    .status-low { background: var(--success); }
+
+    /* =========================================
+       الأدوات المساعدة
+       ========================================= */
+    .hidden { display: none !important; }
+
+    .fade-in {
+        animation: fadeIn 0.5s ease-in;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .slide-in {
+        animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+        from { transform: translateX(100%); }
+        to { transform: translateX(0); }
+    }
+
+    /* =========================================
+       Responsive
+       ========================================= */
+    @media (max-width: 480px) {
+        .login-form {
+            max-width: 100%;
+        }
+        
+        .question-cards {
+            grid-template-columns: 1fr;
+        }
+        
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* =========================================
+       Loading Spinner
+       ========================================= */
+    .spinner {
+        border: 3px solid var(--bronze-bg);
+        border-top: 3px solid var(--gold-dark);
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+        margin: 20px auto;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+</style>
+
+<!-- =========================================
+     شاشة تسجيل الدخول
+     ========================================= -->
+<div class="login-screen" id="loginScreen">
+    <div class="login-logo">🤝</div>
+    <div class="login-title">تطبيق أمان ورحمة</div>
+    <div class="login-subtitle">إدارة التدريب بشرق كفر الشيخ</div>
+    
+    <div class="login-form">
+        <div class="input-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" class="input-field" placeholder="example@school.edu.eg" id="email">
+        </div>
+        <div class="input-group">
+            <label>كلمة المرور</label>
+            <input type="password" class="input-field" placeholder="أدخل كلمة المرور" id="password">
+        </div>
+        <button class="login-btn" onclick="login()">دخول</button>
+    </div>
+</div>
+
+<!-- =========================================
+     الصفحة الرئيسية للمنسق
+     ========================================= -->
+<div class="dashboard-screen hidden" id="dashboardScreen">
+    <div class="header">
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <div class="header-title">منسق مدرسة النور</div>
+        <div style="width: 24px;"></div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Check-In اليومي</div>
+        <div class="card-text">85% من المعلمين نفّذوا Check-In اليوم</div>
+        <button class="card-btn" onclick="showCheckIn()">إرسال تذكير</button>
+    </div>
+
+    <div class="card">
+        <div class="card-title">تسجيل حادثة جديدة</div>
+        <div class="card-text">3 حوادث غير محلولة تحتاج متابعة</div>
+        <button class="card-btn" onclick="showIncidentForm()">تسجيل الآن</button>
+    </div>
+
+    <div class="card">
+        <div class="card-title">إحصائيات هذا الأسبوع</div>
+        <div class="card-text">
+            إجمالي الحوادث: 12<br>
+            محلولة: 8 (67%)<br>
+            قيد المتابعة: 4
+        </div>
+    </div>
+</div>
+
+<!-- =========================================
+     نموذج تسجيل الحادثة
+     ========================================= -->
+<div class="modal" id="incidentModal">
+    <div class="modal-content">
+        <div class="modal-title">تسجيل حادثة جديدة</div>
+        
+        <div class="form-group">
+            <label class="form-label">اسم المُسيء</label>
+            <input type="text" class="form-input" placeholder="اكتب اسم الطالب بالكامل">
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">اسم الضحية</label>
+            <input type="text" class="form-input" placeholder="اكتب اسم الطالب المتأثر">
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">نوع الحادثة</label>
+            <select class="form-select">
+                <option>تنمر لفظي</option>
+                <option>تنمر جسدي</option>
+                <option>سرقة</option>
+                <option>غياب متكرر</option>
+                <option>عنف من معلم</option>
+                <option>عنف من طالب</option>
+                <option>تفكير في الانتحار</option>
+                <option>أزمة نفسية</option>
+                <option>مشكلة عائلية</option>
+                <option>أخرى</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">شدة الحادثة</label>
+            <div class="severity-buttons">
+                <button class="severity-btn" data-level="1" onclick="setSeverity(1)">1</button>
+                <button class="severity-btn" data-level="2" onclick="setSeverity(2)">2</button>
+                <button class="severity-btn" data-level="3" onclick="setSeverity(3)">3</button>
+                <button class="severity-btn" data-level="4" onclick="setSeverity(4)">4</button>
+                <button class="severity-btn" data-level="5" onclick="setSeverity(5)">5</button>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">وصف تفصيلي للحادثة</label>
+            <textarea class="form-textarea" placeholder="اكتب ما حدث بالتفصيل: المكان، الوقت، رد الفعل، المشاهدين..."></textarea>
+        </div>
+
+        <div class="modal-buttons">
+            <button class="modal-btn cancel" onclick="closeModal()">إلغاء</button>
+            <button class="modal-btn submit" onclick="submitIncident()">حفظ وإرسال</button>
+        </div>
+    </div>
+</div>
+
+<!-- =========================================
+     نموذج Check-In
+     ========================================= -->
+<div class="checkin-screen hidden" id="checkinScreen">
+    <div class="header">
+        <button class="menu-btn" onclick="backToDashboard()">←</button>
+        <div class="header-title">Check-In اليومي</div>
+    </div>
+
+    <div class="student-search">
+        <input type="text" class="search-input" placeholder="ابحث عن الطالب (اسم أو رقم)">
+    </div>
+
+    <div class="student-list" id="studentList">
+        <div class="student-item" onclick="selectStudent('أحمد')">أحمد محمد</div>
+        <div class="student-item" onclick="selectStudent('كريم')">كريم علي</div>
+        <div class="student-item" onclick="selectStudent('محمود')">محمود حسن</div>
+    </div>
+
+    <div class="question-cards" id="questionCards">
+        <div class="question-card" onclick="selectQuestion('كيف حالك من 1-10؟')">
+            <div class="question-emoji">😊</div>
+            <div class="question-text">كيف حالك من 1-10؟</div>
+        </div>
+        <div class="question-card" onclick="selectQuestion('هناك حاجة مضايقاك؟')">
+            <div class="question-emoji">🤔</div>
+            <div class="question-text">هناك حاجة مضايقاك؟</div>
+        </div>
+        <div class="question-card" onclick="selectQuestion('إنتا حاسس إنك في أمان في الفصل؟')">
+            <div class="question-emoji">🛡️</div>
+            <div class="question-text">إنتا حاسس إنك في أمان؟</div>
+        </div>
+        <div class="question-card" onclick="selectQuestion('عايز تكلمني عن حاجة؟')">
+            <div class="question-emoji">💬</div>
+            <div class="question-text">عايز تكلمني عن حاجة؟</div>
+        </div>
+        <div class="question-card" onclick="selectQuestion('إيه الإنجاز اللي فخور بيه؟')">
+            <div class="question-emoji">🏆</div>
+            <div class="question-text">إيه الإنجاز اللي فخور بيه؟</div>
+        </div>
+    </div>
+
+    <textarea class="answer-input" placeholder="اكتب إجابة الطالب هنا..."></textarea>
+
+    <button class="card-btn" onclick="submitCheckIn()">تسجيل Check-In</button>
+</div>
+
+<!-- =========================================
+     شاشة ولي الأمر
+     ========================================= -->
+<div class="parent-screen hidden" id="parentScreen">
+    <div class="header">
+        <button class="menu-btn" onclick="backToDashboard()">←</button>
+        <div class="header-title">تقرير أحمد الأسبوعي</div>
+    </div>
+
+    <div class="report-card">
+        <div class="report-header">
+            <div>
+                <h3 style="font-size: 16px; font-weight: bold;">أحمد حصل على شارتين هذا الأسبوع!</h3>
+                <p style="font-size: 14px; color: var(--brown-light);">المهارة المكتسبة: كيف يقول لا بلباقة</p>
+            </div>
+            <div class="badges">
+                <div class="badge">🎖️</div>
+                <div class="badge">🎖️</div>
+            </div>
+        </div>
+
+        <div class="practice-box">
+            <div class="practice-title">ممارسة البيت المطلوبة:</div>
+            <p>اطلب من أحمد أن يقول لا لطلب غير منطقي بلباقة لأبيه أو أخيه.</p>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn-success" onclick="confirmPractice()">✓ لقد مارسنا المهارة</button>
+            <button class="btn-secondary" onclick="reportIssue()">✗ لم ألاحظ تغييراً</button>
+        </div>
+    </div>
+</div>
+
+<!-- =========================================
+     JavaScript للتفاعل
+     ========================================= -->
+<script>
+    // بيانات المستخدم (محاكاة)
+    let currentUser = null;
+    let selectedStudent = null;
+    let selectedQuestion = null;
+    let selectedSeverity = null;
+
+    // تسجيل الدخول
+    function login() {
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        
+        if (email && password) {
+            currentUser = email;
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('dashboardScreen').classList.remove('hidden');
+            showNotification('✅ مرحباً بك في تطبيق أمان ورحمة');
+        } else {
+            showNotification('❌ من فضلك أدخل البريد وكلمة المرور');
+        }
+    }
+
+    // إظهار نموذج الحادثة
+    function showIncidentForm() {
+        document.getElementById('incidentModal').style.display = 'flex';
+    }
+
+    // إغلاق نموذج
+    function closeModal() {
+        document.getElementById('incidentModal').style.display = 'none';
+    }
+
+    // تحديد شدة الحادثة
+    function setSeverity(level) {
+        selectedSeverity = level;
+        document.querySelectorAll('.severity-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        document.querySelector([data-level="${level}"]).classList.add('active');
+    }
+
+    // إرسال الحادثة
+    function submitIncident() {
+        if (selectedSeverity) {
+            closeModal();
+            showNotification('✅ تم تسجيل الحادثة وإرسالها للمنسق والإدارة');
+            selectedSeverity = null;
+            document.querySelectorAll('.severity-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+        } else {
+            showNotification('❌ من فضلك اختر شدة الحادثة');
+        }
+    }
+
+    // إظهار شاشة Check-In
+    function showCheckIn() {
+        document.getElementById('dashboardScreen').classList.add('hidden');
+        document.getElementById('checkinScreen').classList.remove('hidden');
+    }
+
+    // العودة للرئيسية
+    function backToDashboard() {
+        document.getElementById('checkinScreen').classList.add('hidden');
+        document.getElementById('parentScreen').classList.add('hidden');
+        document.getElementById('dashboardScreen').classList.remove('hidden');
+    }
+
+    // تحديد طالب
+    function selectStudent(name) {
+        selectedStudent = name;
+        document.querySelectorAll('.student-item').forEach(item => {
+            item.classList.remove('selected');
+        });
+        event.target.classList.add('selected');
+    }
+
+    // تحديد سؤال
+    function selectQuestion(question) {
+        selectedQuestion = question;
+        document.querySelectorAll('.question-card').forEach(card => {
+            card.classList.remove('selected');
+        });
+        event.target.closest('.question-card').classList.add('selected');
+    }
+
+    // إرسال Check-In
+    function submitCheckIn() {
+        if (selectedStudent && selectedQuestion) {
+            showNotification(✅ تم تسجيل Check-In لـ ${selectedStudent});
+            selectedStudent = null;
+            selectedQuestion = null;
+            backToDashboard();
+        } else {
+            showNotification('❌ من فضلك اختر طالب وسؤال');
+        }
+    }
+
+    // تأكيد الممارسة من ولي الأمر
+    function confirmPractice() {
+        showNotification('✅ شكراً لمشاركتك! خالد سيرى ملاحظتك');
+    }
+
+    // الإبلاغ عن مشكلة
+    function reportIssue() {
+        showNotification('⚠️ شكراً لإبلاغك، المنسق سيقوم بالمتابعة');
+    }
+
+    // إظهار إشعار
+    function showNotification(message) {
+        const notification = document.createElement('div');
+        notification.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            z-index: 9999;
+            box-shadow: 0 4px 12px var(--shadow);
+            animation: slideIn 0.3s ease-out;
+        `;
+        notification.textContent = message;
+        document.body.appendChild(notification);
+        
+        setTimeout(() => {
+            notification.style.animation = 'fadeOut 0.3s ease-in';
+            setTimeout(() => {
+                notification.remove();
+            }, 300);
+        }, 3000);
+    }
+
+    // تحميل الخط Cairo من Google Fonts
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap';
+    document.head.appendChild(link);
+</script>
